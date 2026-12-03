@@ -1,6 +1,8 @@
 # `fb_5_embedded`
 
-[Firebird](https://firebirdsql.org) **embedded** database engine version 5 packaged for Android.
+[Firebird](https://firebirdsql.org) **embedded** database engine version 5 packaged for **Android**.
+
+If you're looking for a similar package for **iOS**, take a look at [this repository](https://github.com/vkruglik/fb_ios_embedded) or the [fb_ios_embedded](https://pub.dev/packages/fb_ios_embedded) package on pub.dev.
 
 ## Getting Started
 While the Firebird embedded engine for Android is freely available for downlod at [the Firebird official site](https://firebirdsql.org/en/firebird-5-0#android-embed), it is packaged as an `.aar` archive and requires some extra steps on the target Android system before it can be used (see [this Kotlin file](https://github.com/FirebirdSQL/firebird/blob/master/android/embedded/src/main/java/org/firebirdsql/android/embedded/FirebirdConf.kt) from the official Firebird sources). This includes copying internal Firebird engine files (configuration files, ICU data files, etc.) out of the application bundle (Firebird is not able to read them directly from the bundled assets), into a standard directory in the Android file system, accessible to the process (application), in which the embedded engine is used. Furthermore, before loading and using the embedded engine's dynamic libraries, the application needs to set some environment variables (`FIREBIRD`, `FIREBIRD_TMP` and `FIREBIRD_LOCK`) to tell the engine where the assest are located and where the engine can create its temporary and lock files.
@@ -24,7 +26,7 @@ Those are the required steps:
 
 **IMPORTANT NOTICE**
 
-Due to the size of the bundled Firebird shared libraries and assets (mainly the ICU data file), the plugin cannot be currently published on pub.dev. The total plugin size is about 120 MB (even with Intel 32-bit libraries removed), while pub.dev imposes a hard size limit of 100 MB. Until this is somehow resolved, you can't just invoke `flutter pub add fb_5_embedded`, because the plugin is **not published** on pub.dev at the moment. 
+Due to the size of the bundled Firebird shared libraries and assets (e.g. the ICU data file), the plugin cannot be currently published on pub.dev. The total plugin size is about 120 MB (even with Intel 32-bit libraries removed), while pub.dev imposes a hard size limit of 100 MB. Until this is somehow resolved, you can't just invoke `flutter pub add fb_5_embedded`, because the plugin is **not published** on pub.dev at the moment. 
 
 Instead, you need to add the plugin to your `pubspec.yaml` file by hand (in the `dependencies` section), providing the github repository as the plugin location, like this:
 ```yaml
@@ -60,7 +62,7 @@ You may also want to look at the [included example](https://github.com/hipercomp
 
 The *fb_5_embedded* plugin bundles the current stable Firebird embedded engine from the 5.x version lineup (as available on [Firebird web site](https://firebirdsql.org)).
 
-In other words, when Firebird development team publishes a new version of Firebird (e.g. Firebird 6.0.0), the *fb_5_embedded* plugin will stick to the 5.x version of Firebird engine. In general, major versions of Firebird engine are mutually incompatible. They require additional steps to migrate a database from one version to the other. On the other hand, if the Firebird team publishes a new 5.x bugfix revision, the *fb_5_embedded* will start shipping the new version (it should be compatible with all previous 5.x versions).
+In other words, when Firebird development team publishes a new major version of Firebird (e.g. Firebird 6.0.0), the *fb_5_embedded* plugin will stick to the 5.x version of Firebird engine. In general, major versions of Firebird engine are mutually incompatible. They require additional steps to migrate a database from one version to another. On the other hand, if the Firebird team publishes a new 5.x bugfix revision, the *fb_5_embedded* will start shipping the new version (it should be compatible with all previous 5.x versions).
 
 However, when the Firebird team publishes version 6 of the Firebird server, its embedded engine will be packaged as a new plugin: *fb_6_embedded* (which will in turn stick to the 6.x. version of Firebird), and so on.
 
